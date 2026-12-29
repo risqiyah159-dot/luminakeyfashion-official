@@ -655,4 +655,15 @@
             bindAllInteractiveControls();
           } catch (err) {}
         });
-      </script></body></html>
+      </script></body></html><script>
+window.handleNavClick = function (target, event) {
+  if (event && typeof event.preventDefault === "function") event.preventDefault();
+  if (typeof window.navigateTo === "function") {
+    window.navigateTo(target);
+    return;
+  }
+  const id = String(target || "").replace(/^#/, "");
+  const el = id ? document.getElementById(id) : null;
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+</script>
